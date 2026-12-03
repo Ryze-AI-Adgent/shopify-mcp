@@ -1,0 +1,66 @@
+{
+  "skill": "shopify-repeat-customers",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Do my Shopify customers come back? Orders since June attached.",
+    "What is our repeat purchase rate, and did the July sale bring loyal customers?",
+    "Which first product makes customers come back for a second order?",
+    "How long until a Shopify customer places a second order?",
+    "Repeat customer analysis for our store, please. Orders export attached."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Is our VIP discount code being used by new customers?",
+      "similar_because": "customers, discount codes",
+      "right_skill": "shopify-discount-check"
+    },
+    {
+      "prompt": "Write a win-back email for customers who have not bought in 90 days.",
+      "similar_because": "returning customers",
+      "right_skill": "no skill in this repository"
+    },
+    {
+      "prompt": "Which products make the most profit?",
+      "similar_because": "products, Shopify",
+      "right_skill": "shopify-product-report"
+    },
+    {
+      "prompt": "Why did our sales drop this month?",
+      "similar_because": "Shopify orders",
+      "right_skill": "shopify-sales-drop"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "are summer sale buyers coming back or were they one-off bargain hunters",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "What share of our orders comes from returning customers?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "cohort retention for my shopify store by month of first order",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Set up a loyalty programme for us.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which discount code costs us the most?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "How many sessions did the store get last week?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

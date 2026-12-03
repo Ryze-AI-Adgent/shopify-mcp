@@ -1,0 +1,28 @@
+{
+  "name": "shopify",
+  "displayName": "Shopify Skills by Ryze AI",
+  "version": "1.2.1",
+  "description": "Shopify MCP and five Claude skills from Ryze AI for sales drops, product profit, repeat customers and discounts.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "shopify",
+    "shopify-mcp",
+    "shopify-analytics",
+    "claude-skills",
+    "claude-code",
+    "ecommerce",
+    "sales-drop",
+    "product-profit",
+    "repeat-customers",
+    "discount-codes",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

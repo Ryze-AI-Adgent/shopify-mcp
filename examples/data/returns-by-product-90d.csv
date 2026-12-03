@@ -1,0 +1,25 @@
+Product title,Product variant title,Product variant SKU,Return reason,Returned item quantity,Returns
+Linen Apron,Natural,AP-LINEN,Changed mind,1,-31.50
+Waffle Bath Towel,White,BT-WAFFLE,Changed mind,6,-189.00
+Waffle Bath Towel,White,BT-WAFFLE,Damaged in transit,8,-280.00
+Candle Set,Trio,CS-TRIO,Changed mind,12,-339.30
+Candle Set,Trio,CS-TRIO,Damaged in transit,3,-87.00
+Linen Duvet Cover,Queen,DC-QUEEN,Changed mind,8,-1019.10
+Linen Duvet Cover,Queen,DC-QUEEN,Damaged in transit,1,-129.00
+Waffle Hand Towel,White,HT-WAFFLE,Changed mind,10,-178.60
+Waffle Hand Towel,White,HT-WAFFLE,Damaged in transit,1,-19.00
+Linen Dress,Navy,LD-NAVY,Changed mind,1,-89.00
+Linen Dress,Navy,LD-NAVY,Size too large,15,-1290.50
+Linen Dress,Navy,LD-NAVY,Size too small,14,-1237.10
+Linen Dress,Sand,LD-SAND,Changed mind,2,-178.00
+Linen Dress,Sand,LD-SAND,Size too large,4,-356.00
+Linen Dress,Sand,LD-SAND,Size too small,9,-765.40
+Linen Napkins,Set of 4,NS-FOUR,Changed mind,7,-214.40
+Linen Pillowcase Pair,White,PC-PAIR,Changed mind,8,-312.00
+Linen Pillowcase Pair,White,PC-PAIR,Damaged in transit,4,-124.80
+Linen Sheet Set,Queen,SS-QUEEN,Changed mind,9,-1251.60
+Linen Sheet Set,Queen,SS-QUEEN,Damaged in transit,7,-1013.20
+Wool Throw,Grey,WT-GREY,Changed mind,12,-1404.20
+Wool Throw,Grey,WT-GREY,Colour not as expected,45,-5188.40
+Wool Throw,Oat,WT-OAT,Changed mind,3,-345.10
+Wool Throw,Oat,WT-OAT,Damaged in transit,1,-119.00

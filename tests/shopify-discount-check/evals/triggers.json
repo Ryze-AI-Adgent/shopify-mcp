@@ -1,0 +1,66 @@
+{
+  "skill": "shopify-discount-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Is one of our Shopify discount codes leaked? Orders attached.",
+    "Are discount codes eating our margin? Last 8 weeks of orders and product costs attached.",
+    "Our VIP30 code is meant for VIPs only. Who is using it?",
+    "Which Shopify discount codes are used by new customers and which by returning ones?",
+    "Check our discount codes: how much did each give away and what margin is left?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Design a 25% promotion for Black Friday.",
+      "similar_because": "discounts, promotions",
+      "right_skill": "Shopify ads skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-ads-skills)"
+    },
+    {
+      "prompt": "Do customers who came with a code come back?",
+      "similar_because": "codes, customers",
+      "right_skill": "shopify-repeat-customers"
+    },
+    {
+      "prompt": "Which products sell below cost?",
+      "similar_because": "below cost, margin",
+      "right_skill": "shopify-product-report"
+    },
+    {
+      "prompt": "Why did our sales drop?",
+      "similar_because": "Shopify orders",
+      "right_skill": "shopify-sales-drop"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "someone posted our vip code online i think, can you check the orders",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "How much did we give away in discounts this quarter, per code?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is WELCOME10 used by returning customers?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Create a new discount code for our newsletter.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which variants are returned most?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "What is our checkout conversion rate?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

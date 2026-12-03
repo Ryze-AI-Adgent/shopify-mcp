@@ -1,0 +1,66 @@
+{
+  "skill": "shopify-product-report",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which of our Shopify products actually make money after returns and discounts?",
+    "One of our products gets returned a lot. Which one, and is it the product or one colour?",
+    "What is overstocked in my Shopify store? Inventory and orders attached.",
+    "Give me gross profit per product for the last 90 days. Orders, products with cost and returns attached.",
+    "Which Shopify variants sell below cost?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Why did our total Shopify sales drop this month?",
+      "similar_because": "Shopify, sales, products",
+      "right_skill": "shopify-sales-drop"
+    },
+    {
+      "prompt": "What is our ROAS per product on Google Shopping?",
+      "similar_because": "products, profit",
+      "right_skill": "Shopify ads skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-ads-skills)"
+    },
+    {
+      "prompt": "Which first product brings customers back?",
+      "similar_because": "products, Shopify",
+      "right_skill": "shopify-repeat-customers"
+    },
+    {
+      "prompt": "Fix the titles in our Google Merchant Center feed.",
+      "similar_because": "products, ecommerce",
+      "right_skill": "Shopify ads skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-ads-skills)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "which skus are we losing money on? exports attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "The grey throw keeps coming back. Is it all throws or just that colour?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "How many days of stock do we have left per variant?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Design a Black Friday promotion for us.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Do customers come back after their first order?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Is our VIP code leaked?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

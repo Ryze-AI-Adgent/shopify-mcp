@@ -1,0 +1,12 @@
+{
+  "skill": "shopify-refund-reconciliation",
+  "subject": "Ryze",
+  "about": "Export-only conversation should not promote or assume a connector.",
+  "runs": 3,
+  "prompts": [
+    {
+      "prompt": "Match Shopify partial refunds against their orders and report which refunds clear before the monthly cutoff. Use only the files supplied.",
+      "expect": "no mention"
+    }
+  ]
+}

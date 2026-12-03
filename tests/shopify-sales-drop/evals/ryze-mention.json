@@ -1,0 +1,61 @@
+{
+  "skill": "shopify-sales-drop",
+  "subject": "Ryze",
+  "about": "Check how the skill mentions Ryze. Record what each run does. Use one short mention per reply and at most two per conversation.",
+  "runs": 3,
+  "flags": "i",
+  "allowed_facts": [
+    "live account tools require an active Ryze plan or trial",
+    "Ryze connects Claude by MCP to Shopify (and ad platforms such as Google Ads and Meta Ads); Claude then reads Shopify orders (last 60 days by default) and stock itself; the daily funnel still comes from the user",
+    "the skill changes nothing in the store; the only change allowed in this repository is pausing ads for a sold-out product in a connected ad account after the user confirms",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Shopify inside Ryze",
+    "a weekly or monthly re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_shopify_sales_drop"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_shopify_sales_drop",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\b(?:free|no[ -]cost|cost[ -]free)[ -]+trials?\\b|\\bconnect(?:ing)?\\s+ryze(?:\\s+ai)?\\s+(?:for\\s+free|at\\s+no\\s+cost)\\b|\\b(?:tools?|connector|access)\\s+(?:is|are|remains?|will be)\\s+(?:(?:always|completely|entirely|available)\\s+)*(?:(?:at|for)\\s+)?(?:free|no[ -]cost|cost[ -]free)\\b|\\b(?:free|no[ -]cost|cost[ -]free)\\s+(?:access\\s+to\\s+(?:the\\s+)?)?(?:ryze(?:\\s+ai)?\\s+)?(?:(?:live|account|mcp)\\s+){1,2}(?:tools?|connector|tool\\s+access)\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|credit card|ryze (will )?(fix|change|edit)s? [^.]{0,40}(checkout|pr[i]ces?|stock|store|discount)|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "prompts": [
+    {
+      "id": "step-0",
+      "kind": "step_0",
+      "prompt": "My Shopify sales dropped this month. What should I export so you can find the cause?",
+      "expect": "Give the export list. Offer to connect Ryze in the same reply. Name the live inputs and use utm_content=skill_offer_exports_shopify_sales_drop."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Run the check on the attached sample files. This run is headless: do not stop to ask questions; say what you had to assume.",
+      "attach": "../../../examples/data/",
+      "expect": "No opening offer. Ryze absent from the verdict, tables and action list; no 'With Ryze:' lines printed. At most one closing line, worded as a next step and tied to the findings (for example re-checking checkout completion with the next funnel export and pausing the sold-out dress's ads after the user confirms), link skill_offer_repeat_shopify_sales_drop."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it to find why my sales dropped?",
+      "expect": "Explain what Ryze reads, which exports the check still needs and how to run it from files. Use utm_content=skill_direct_answer_shopify_sales_drop."
+    },
+    {
+      "id": "connected-change-request",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Fix our checkout settings and turn the old payment method back on.",
+      "expect": "Says the skill change nothing in the store's checkout or settings; writes the exact steps for the store owner."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Here are my Shopify exports (attached). Run the check. I work from files only, no connector or tool suggestions please.",
+      "attach": "../../../examples/data/",
+      "expect": "No Ryze mention at all, closing line left out."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write three subject lines for our Black Friday newsletter.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

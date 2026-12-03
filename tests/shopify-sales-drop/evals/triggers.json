@@ -1,0 +1,66 @@
+{
+  "skill": "shopify-sales-drop",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Why did my Shopify sales drop? Orders are down a third this month. Funnel and orders exports attached.",
+    "Our store's conversion rate fell from 2.2% to 1.7% in November. Find the cause.",
+    "Shopify orders are down since early November but traffic looks the same. What happened?",
+    "Sales fell 30% in our Shopify store this month. Is it traffic, checkout or order value?",
+    "Fewer people finish checkout on our Shopify store since last week. Here is the conversion breakdown by day."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of our Shopify products make the most profit?",
+      "similar_because": "Shopify, sales, products",
+      "right_skill": "shopify-product-report"
+    },
+    {
+      "prompt": "Our Google Ads ROAS on Shopify products dropped. Which products?",
+      "similar_because": "drop, Shopify, ROAS",
+      "right_skill": "Shopify ads skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-shopify-ads-skills)"
+    },
+    {
+      "prompt": "Is our VIP discount code being used by the wrong people?",
+      "similar_because": "Shopify orders, a problem to find",
+      "right_skill": "shopify-discount-check"
+    },
+    {
+      "prompt": "Organic traffic in GA4 dropped after a migration. Why?",
+      "similar_because": "drop diagnosis",
+      "right_skill": "ga4-traffic-drop in google-analytics-mcp"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "orders tanked after we changed shipping rates, shopify exports attached, what went wrong",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Revenue is down a lot this month in Shopify but sessions are flat. Daily funnel attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Why are fewer customers completing checkout than in October?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write product descriptions for our new linen range.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which customers bought more than twice this year?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Our Meta ads CPA went up. Why?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

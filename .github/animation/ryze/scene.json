@@ -1,0 +1,48 @@
+{
+  "id": "L22",
+  "title": "Shopify repeat purchase report",
+  "prompt": "How many buyers repeat within 60 days?",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Export paid orders and refund records",
+    "Include buyer history and a cutoff",
+    "Attach the orders and run the report"
+  ],
+  "right_steps": [
+    "Connect Shopify in Ryze",
+    "Request orders and add older history if needed"
+  ],
+  "left_note": "One paid order per row and stable buyer IDs.",
+  "right_note": "Illustrative after setup. Same synthetic data shown.",
+  "right_kind": "documented",
+  "result_title": "60-day repeat purchase rate",
+  "rows": [
+    [
+      "Repeat rate",
+      "50.0%"
+    ],
+    [
+      "Repeat buyers / eligible buyers",
+      "1 / 2"
+    ],
+    [
+      "Incomplete follow-up",
+      "1 buyer"
+    ]
+  ],
+  "evidence": "examples/offline-first-run.md; README.md; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "sample.csv"
+  ],
+  "left_origin": "Shopify order exports",
+  "left_target": "Attach buyer history CSV",
+  "left_button": "Calculate repeat purchases",
+  "right_actor": "Ryze AI · Shopify",
+  "right_state": "Store connected in example",
+  "right_button": "Request available order data",
+  "right_progress": "Reading paid orders and refunds",
+  "right_done": "Add earlier history if required"
+}
