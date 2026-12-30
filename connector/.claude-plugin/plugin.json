@@ -1,7 +1,7 @@
 {
   "name": "ryze-connector",
   "displayName": "Ryze AI connector",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Ryze AI remote MCP server for Claude Code (https://connector.get-ryze.ai/mcp): ask about your Shopify orders, products, stock and ad data without exports. The tools you get depend on the platforms connected in your Ryze workspaces.",
   "author": {
     "name": "Ryze AI",

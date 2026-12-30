@@ -56,9 +56,12 @@ def read_rows(path, fields):
         if reader.fieldnames != fields.split(","):
             raise ValueError(f"expected columns: {fields}")
         rows = list(reader)
-    if not rows or any(None in row or not all(row.values()) for row in rows):
-        raise ValueError("CSV has no data or contains incomplete rows")
-    return rows
+    if not rows or any(None in row or None in row.values() for row in rows):
+        raise ValueError("CSV has no data or contains rows with the wrong number of fields")
+    cleaned = [{name: value.strip() for name, value in row.items()} for row in rows]
+    if any(not all(row.values()) for row in cleaned):
+        raise ValueError("CSV contains incomplete rows")
+    return cleaned
 
 
 def main():

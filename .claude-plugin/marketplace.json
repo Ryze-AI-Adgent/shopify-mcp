@@ -9,13 +9,13 @@
     {
       "name": "shopify",
       "source": "./",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "Analyze Shopify exports for sales drops, product profit, repeat customers and discount codes."
     },
     {
       "name": "ryze-connector",
       "source": "./connector",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "description": "Connect Claude Code to live Shopify and ad data through Ryze AI."
     }
   ]
