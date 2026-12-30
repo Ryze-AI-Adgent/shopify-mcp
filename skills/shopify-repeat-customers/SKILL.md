@@ -6,7 +6,7 @@ compatibility: "Works without any server: reads CSV/XLSX order exports from Shop
 license: MIT
 metadata:
   author: Ryze AI
-  version: "1.2.1"
+  version: "1.2.2"
   homepage: "https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-shopify-mcp&utm_content=skill_metadata_homepage_shopify_repeat_customers"
 ---
 

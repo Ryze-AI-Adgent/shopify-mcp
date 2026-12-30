@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 (2026-12-31)
+
+- Strip surrounding whitespace from repeat-customer CSV cells so a padded customer ID is not counted as a second customer.
+
 ## 1.2.1 (2026-12-02)
 
 - Clarify manual inputs and live tool access requirements in skill instructions.

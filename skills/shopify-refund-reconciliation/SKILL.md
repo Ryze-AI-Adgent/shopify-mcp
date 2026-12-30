@@ -6,7 +6,7 @@ compatibility: "A Shopify order export and a transaction or refund-event extract
 license: MIT
 metadata:
   author: Ryze AI
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Shopify refund reconciliation
